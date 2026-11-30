@@ -1800,6 +1800,12 @@
           "CalculationMetadata": {
             "additionalProperties": false,
             "properties": {
+              "recalc_needed": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
               "revision_id": {
                 "type": "string"
               },
@@ -2730,6 +2736,12 @@
           "CalculationMetadata": {
             "additionalProperties": false,
             "properties": {
+              "recalc_needed": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
               "revision_id": {
                 "type": "string"
               },
@@ -3340,6 +3352,12 @@
           "CalculationMetadata": {
             "additionalProperties": false,
             "properties": {
+              "recalc_needed": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
               "revision_id": {
                 "type": "string"
               },
@@ -9420,6 +9438,12 @@
           "CalculationMetadata": {
             "additionalProperties": false,
             "properties": {
+              "recalc_needed": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
               "revision_id": {
                 "type": "string"
               },
@@ -14562,6 +14586,7 @@
           "EvaluationFreshness": {
             "enum": [
               "current_revision",
+              "stale",
               "unknown"
             ],
             "type": "string"
@@ -14975,6 +15000,7 @@
           "EvaluationFreshness": {
             "enum": [
               "current_revision",
+              "stale",
               "unknown"
             ],
             "type": "string"
