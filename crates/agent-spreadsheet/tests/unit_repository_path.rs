@@ -129,3 +129,24 @@ async fn open_workbook_reloads_after_on_disk_replacement_with_and_without_list()
     );
     Ok(())
 }
+
+#[test]
+fn list_workbooks_skips_internal_content_addressed_artifacts() -> Result<()> {
+    let workspace = support::TestWorkspace::new();
+    workspace.create_workbook("report.xlsx", |_| {});
+    // Content-addressed export artifact written by export_fork into workspace/artifacts/<sha256>.xlsx
+    let hex = "a".repeat(64);
+    workspace.create_workbook(&format!("artifacts/{hex}.xlsx"), |_| {});
+    // A user-named workbook under artifacts/ is still preserved.
+    workspace.create_workbook("artifacts/user_workbook.xlsx", |_| {});
+
+    let repo = make_repo(Arc::new(workspace.config()));
+    let listed = repo.list(&WorkbookFilter::default())?;
+    let paths: Vec<_> = listed
+        .workbooks
+        .iter()
+        .filter_map(|w| w.path.as_deref())
+        .collect();
+    assert_eq!(paths, vec!["report.xlsx", "artifacts/user_workbook.xlsx"]);
+    Ok(())
+}
